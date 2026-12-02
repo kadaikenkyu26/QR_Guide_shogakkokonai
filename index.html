@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附属小学校校内</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    text-align:center;
+    background:#f8f9fa;
+}
+
+.screen{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.arrow{
+    font-size:120px;
+    margin:20px;
+}
+
+h1{
+    font-size:2em;
+}
+
+p{
+    font-size:1.3em;
+    max-width:500px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.2em;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 画面1 -->
+<div id="screen1" class="screen active">
+    <h1>どこに行きたいですか？</h1>
+    <button onclick="nextScreen(2)">第1校舎</button>
+　　<button onclick="nextScreen(3)">第2校舎</button>
+　　<button onclick="nextScreen(4)">第3校舎</button>
+　　<button onclick="nextScreen(5)">体育館・運動場</button>
+</div>
+
+<!-- 画面2 -->
+<div id="screen2" class="screen">
+    <h1>第1校舎</h1>
+　　<img src="shogakkou1.png">
+    <p>子どもたちが学習するための教室などがあり、3階には図書コーナーもあります。図書コーナーでは、本に親しみながら調べ学習などに取り組むことができます。</p>
+     <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面3 -->
+<div id="screen3" class="screen">
+    <h1>第2校舎</h1>
+　　<img src="shogakkou1.png">
+    <p>第二校舎の1階には、給食室とランチルームがあります。給食室では給食を用意し、ランチルームでは子どもたちが一緒に食事を楽しみます。</p>
+     <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面4 -->
+<div id="screen4" class="screen">
+    <h1>第3校舎</h1>
+　　<img src="shogakkou1.png">
+　　<p>公的な情報はなくここに記載できません。</p>
+    <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面5 -->
+<div id="screen5" class="screen">
+    <h1>体育館・運動場</h1>
+　　<img src="shogakkou1.png">
+　　<p>体育館は、体育の授業やさまざまな学校行事などで使われる施設です。雨の日でも、室内で体を動かすことができます。運動場は、外で思いきり体を動かせる場所です。体育の授業や運動会など、さまざまな活動に使われています。天然芝の広々とした運動場です。</p>
+    <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+
+<script>
+function nextScreen(num){
+    document.querySelectorAll(".screen").forEach(
+        s => s.classList.remove("active")
+    );
+
+    document
+      .getElementById("screen"+num)
+      .classList.add("active");
+}
+</script>
+
+</body>
+</html>
